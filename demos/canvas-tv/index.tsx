@@ -6,7 +6,6 @@ import { galleryHref, demoTrack } from '@lab/demo-kit/gallery-link';
 import { initialState, navigate, selectedTitle, playbackHint, type TVState } from './navigation';
 import { rows } from './catalogue';
 import { RemotePad } from './remote-pad';
-import { PhonePairing, PhoneRemote, phoneRoom } from './phone-remote';
 import { useScreen } from './use-screen';
 import demo from './demo.config';
 import { usePresentationHandoff } from './use-presentation-handoff';
@@ -17,10 +16,6 @@ const focusScope = { browsing: 'tv', controls: 'playback', watching: 'playback' 
 const embedded = new URLSearchParams(window.location.search).has('embed');
 
 export default function CanvasTV() {
-  return phoneRoom ? <PhoneRemote code={phoneRoom} /> : <TV />;
-}
-
-function TV() {
   useTheme();
   const [state, dispatch] = useReducer(navigate, initialState);
   const { canvas, available } = useScreen(state);
@@ -87,7 +82,6 @@ function TV() {
           )}
         </div>
         <RemoteControls screen={screen} dispatch={control} presentation={handoff.enabled} />
-        <PhonePairing state={state} dispatch={control} />
         <Selection state={state} />
       </main>
     </div>

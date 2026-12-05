@@ -16,14 +16,6 @@ Focus the screen, use arrow keys to browse, Enter to play an animated short; Esc
 
 Selecting a title replaces the catalogue with a full-frame procedural mountain flight: camera movement, parallax and drifting lights. The 45-second scene fades out and loops. It is silent, generated locally and needs no external video assets. Back hides playback controls first; a second Back restores the catalogue selection. This fills the TV canvas without forcing the browser or presentation out of its current fullscreen mode. Reduced motion shows a still scene. `playback.ts` owns this view.
 
-## Optional phone remote
-
-Choose **Connect phone**, then scan the QR code on a phone. Keep both screens open: the TV owns selection and playback; the phone sends directional commands and displays the current title. Keyboard and touch controls remain usable. **Disconnect phone** closes the room; connecting again generates a fresh link.
-
-Pairing requires trusted HTTPS (or localhost for same-computer experiments), internet and WebRTC. Plain HTTP over a LAN will not pair. Trystero uses public Nostr signaling; controls travel over WebRTC. One phone can join; treat the random pairing link as permission to control this TV. No TURN relay is configured, so restrictive networks may prevent connection. Reconnect or scan a fresh code if a mobile browser suspends the page. No network connection starts until pairing is enabled.
-
-`use-phone.ts` owns connection cleanup and synchronization; `remote-protocol.ts` validates received controls and display snapshots. No cross-demo imports or custom backend.
-
-During playback, a control bar slides up with **Off**, **English** and **Dansk** demo subtitles. Left/right moves focus; OK applies the option. Captions are illustrative text for the silent generated scene, not a real subtitle track. The phone shows the active and focused options. Up or Back slides the overlay away while captions stay visible. Down or OK brings it back; Back with the overlay hidden returns to the catalogue. Reduced motion shows the controls immediately and keeps the scene still.
+During playback, a control bar slides up with **Off**, **English** and **Dansk** demo subtitles. Left/right moves focus; OK applies the option. Captions are illustrative text for the silent generated scene, not a real subtitle track. Up or Back slides the overlay away while captions stay visible. Down or OK brings it back; Back with the overlay hidden returns to the catalogue. Reduced motion shows the controls immediately and keeps the scene still.
 
 Reaching the TV slide automatically hands focus to the TV. Use the remote’s Back button or keyboard Escape to unwind playback controls, playback and the catalogue, then return to the previous slide. There is no separate exit overlay. The standalone demo retains its normal navigation and fullscreen controls.
